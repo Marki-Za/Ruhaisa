@@ -1,0 +1,13 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+import { generatePlan, summarizePlan } from "../assets/js/generator.js";
+const workouts=JSON.parse(fs.readFileSync("data/workouts.json","utf8"));
+const base={level:"середній",days:["Пн","Ср","Пт"],types:["кардіо","йога та розтяжка"],time:30,weight:70,goal:"загальна форма",withWarmups:true,timeByDay:{}};
+let r=generatePlan(base,workouts);assert.equal(r.plan.filter(d=>d.workoutId).length,3,"нормальний план має 3 заняття");
+r=generatePlan({...base,time:10},workouts);assert.ok(r.plan.some(d=>d.restTip),"малий час має створити пораду");
+r=generatePlan({...base,level:"початківець",days:["Пн","Вт","Ср","Чт","Пт","Сб","Нд"]},workouts);assert.ok(r.plan.filter(d=>d.workoutId).length<=5,"початківець не може мати понад 5 занять");
+r=generatePlan({...base,types:["кардіо"]},workouts);assert.ok(r.plan.filter(d=>d.workoutId).length>=1,"один вид має генерувати план");
+r=generatePlan({...base,days:[]},workouts);assert.equal(r.plan.length,0,"порожні дні повертають порожній план");
+const plan=generatePlan(base,workouts).plan;const sum=summarizePlan(plan,workouts,70);assert.equal(sum.minutes,plan.filter(d=>d.workoutId).reduce((n,d)=>n+d.totalMinutes,0),"сума хвилин має збігатися");
+const zero=summarizePlan([],workouts,70);assert.equal(zero.average,0,"середня тривалість порожнього плану 0");assert.equal(zero.count,0);
+console.log("Unit-перевірки generator.js пройдено");

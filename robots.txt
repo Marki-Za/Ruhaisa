@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rukhaisia.example/sitemap.xml

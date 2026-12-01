@@ -1,0 +1,6 @@
+{
+  "name":"rukhaisia-fitness-mvp",
+  "private":true,
+  "scripts":{"start":"npx serve .","validate":"html-validate \"*.html\"","test":"node scripts/test-generator.mjs","check-data":"node scripts/check-data.mjs","ci":"npm run validate && npm run check-data && npm run test"},
+  "devDependencies":{"html-validate":"^10.4.0","serve":"^14.2.4"}
+}
