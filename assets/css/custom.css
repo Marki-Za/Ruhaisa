@@ -23,9 +23,8 @@ body { text-rendering: optimizeLegibility; min-height: 100vh; }
 }
 .dark .hero-grid {
   background:
-    radial-gradient(ellipse at 82% 28%, rgba(45,212,191,.16) 0%, rgba(45,212,191,.07) 24%, transparent 52%),
-    radial-gradient(ellipse at 18% 10%, rgba(81,149,255,.14) 0%, rgba(81,149,255,.06) 28%, transparent 58%),
-    linear-gradient(180deg, #0B1220 0%, #0B1220 82%, rgba(11,18,32,.98) 92%, #0B1220 100%);
+    radial-gradient(circle at 78% 22%, rgba(45,212,191,.16), transparent 25rem),
+    linear-gradient(135deg, rgba(81,149,255,.16) 0%, rgba(20,32,51,.80) 50%, rgba(11,18,32,.96) 78%, #0B1220 100%);
 }
 .hero-grid::after {
   content: "";
@@ -36,8 +35,9 @@ body { text-rendering: optimizeLegibility; min-height: 100vh; }
   background: linear-gradient(to bottom, transparent 0%, rgba(246,248,251,.94) 72%, #F6F8FB 100%);
 }
 .dark .hero-grid::after {
-  inset: 72% 0 0;
-  background: linear-gradient(to bottom, transparent 0%, rgba(11,18,32,.70) 35%, rgba(11,18,32,.96) 72%, #0B1220 100%);
+  content: "";
+  inset: 55% 0 0;
+  background: linear-gradient(to bottom, transparent 0%, rgba(11,18,32,.72) 55%, #0B1220 100%);
 }
 .hero-inner { width: 100%; position: relative; z-index: 1; }
 header.site-header,
